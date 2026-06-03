@@ -1,7 +1,9 @@
 'use client';
 
+import Link from "next/link";
 import { Users } from "lucide-react";
 import LikeDislikeButtons from "@/components/ui/like-dislike-buttons";
+import { getRegionEmoji } from "@/lib/utils";
 import type { City } from "@/types";
 
 interface CityCardProps {
@@ -12,16 +14,7 @@ interface CityCardProps {
 export default function CityCard({ city, variant = "default" }: CityCardProps) {
   const isFeatured = variant === "featured";
 
-  const regionEmoji =
-    city.regionDetail === "제주도"
-      ? "🌊"
-      : city.regionDetail === "강원도"
-        ? "🏔️"
-        : city.regionDetail === "경상도"
-          ? "🌃"
-          : city.regionDetail === "전라도"
-            ? "🏛️"
-            : "🏙️";
+  const regionEmoji = getRegionEmoji(city.regionDetail);
 
   return (
     <div
@@ -49,9 +42,11 @@ export default function CityCard({ city, variant = "default" }: CityCardProps) {
       <div className="flex flex-1 flex-col gap-3 p-4">
         {/* 도시명 */}
         <div>
-          <h3 className="text-base font-bold text-gray-900 group-hover:text-emerald-600">
-            {city.name}
-          </h3>
+          <Link href={`/cities/${city.id}`}>
+            <h3 className="text-base font-bold text-gray-900 group-hover:text-emerald-600">
+              {city.name}
+            </h3>
+          </Link>
           <p className="text-xs text-gray-400">
             {city.nameEn} · {city.region}
           </p>
