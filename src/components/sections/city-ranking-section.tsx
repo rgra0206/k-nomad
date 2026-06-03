@@ -51,24 +51,26 @@ function FilterGroup<T>({
   onSelect: (value: T | null) => void;
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-col gap-1.5">
       <span className="text-xs font-medium text-gray-500">{label}</span>
-      {options.map((opt) => {
-        const isActive = opt.value === selected;
-        return (
-          <button
-            key={opt.label}
-            onClick={() => onSelect(opt.value)}
-            className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-              isActive
-                ? "bg-emerald-500 text-white"
-                : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-            }`}
-          >
-            {opt.label}
-          </button>
-        );
-      })}
+      <div className="flex flex-wrap gap-2">
+        {options.map((opt) => {
+          const isActive = opt.value === selected;
+          return (
+            <button
+              key={opt.label}
+              onClick={() => onSelect(opt.value)}
+              className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                isActive
+                  ? "bg-emerald-500 text-white"
+                  : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+              }`}
+            >
+              {opt.label}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }
