@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Worktree directories used by parallel agents:
+    "worktree/**",
   ]),
 ]);
 
