@@ -1,13 +1,5 @@
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
-
-const QUICK_FILTERS = [
-  { label: "💸 저물가", value: "저렴" },
-  { label: "⚡ 인터넷 빠름", value: "베스트인터넷" },
-  { label: "🌊 바다 근처", value: "바다" },
-  { label: "🌿 자연환경", value: "자연" },
-];
 
 export default function HeroSection() {
   return (
@@ -56,19 +48,6 @@ export default function HeroSection() {
               />
             </div>
 
-            {/* 빠른 필터 */}
-            <div className="flex flex-wrap justify-center gap-2">
-              <span className="text-sm text-gray-500">빠른 탐색 →</span>
-              {QUICK_FILTERS.map((filter) => (
-                <Badge
-                  key={filter.value}
-                  variant="outline"
-                  className="cursor-pointer border-white/10 bg-white/5 text-gray-300 transition-all hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-emerald-300"
-                >
-                  {filter.label}
-                </Badge>
-              ))}
-            </div>
           </div>
         </div>
       </div>

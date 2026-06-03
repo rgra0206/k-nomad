@@ -1,5 +1,4 @@
 import { Search, BarChart3, PenLine } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 const STEPS = [
   {
@@ -76,24 +75,6 @@ export default function HowItWorksSection() {
           ))}
         </div>
 
-        {/* CTA 버튼 */}
-        <div className="mt-12 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-          <Button
-            size="lg"
-            className="w-full gap-2 bg-emerald-500 text-white hover:bg-emerald-600 sm:w-auto"
-          >
-            <Search className="h-4 w-4" />
-            도시 탐색하기
-          </Button>
-          <Button
-            variant="outline"
-            size="lg"
-            className="w-full gap-2 border-emerald-200 text-emerald-700 hover:bg-emerald-50 sm:w-auto"
-          >
-            <PenLine className="h-4 w-4" />
-            리뷰 작성하기
-          </Button>
-        </div>
       </div>
     </section>
   );

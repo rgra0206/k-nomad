@@ -1,3 +1,9 @@
+export type BudgetRange = "100만원 이하" | "100~200만원" | "200만원 이상";
+
+export type Environment = "자연친화" | "도심선호" | "카페작업" | "코워킹 필수";
+
+export type BestSeason = "봄" | "여름" | "가을" | "겨울";
+
 export type CityBadge =
   | "베스트인터넷"
   | "가성비최고"
@@ -19,13 +25,12 @@ export type CityTag =
   | "도심";
 
 export type Region =
-  | "전체"
   | "수도권"
-  | "강원"
-  | "충청"
-  | "경상"
-  | "전라"
-  | "제주";
+  | "경상도"
+  | "전라도"
+  | "강원도"
+  | "제주도"
+  | "충청도";
 
 export interface City {
   id: string;
@@ -34,7 +39,8 @@ export interface City {
   nameEn: string;
   region: string;
   regionDetail: Region;
-  score: number;
+  likes: number;
+  dislikes: number;
   reviewCount: number;
   monthlyCostMin: number;
   monthlyCostMax: number;
@@ -46,6 +52,9 @@ export interface City {
   activeNomads: number;
   topReview?: string;
   topReviewAuthor?: string;
+  budgetRange?: BudgetRange;
+  environment?: Environment[];
+  bestSeasons?: BestSeason[];
 }
 
 export interface Review {
@@ -53,7 +62,8 @@ export interface Review {
   author: string;
   cityName: string;
   cityId: string;
-  score: number;
+  likes: number;
+  dislikes: number;
   content: string;
   goodTags: string[];
   badTags: string[];
@@ -61,6 +71,6 @@ export interface Review {
   stayDuration: string;
 }
 
-export type SortOption = "score" | "cost" | "latest" | "internet";
+export type SortOption = "cost" | "latest" | "internet";
 
 export type FilterTag = "전체" | CityTag;

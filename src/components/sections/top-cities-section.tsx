@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { Trophy, Wifi, Coffee, ArrowRight, Users } from "lucide-react";
+import { Trophy, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { CITIES } from "@/data/mock-data";
 
@@ -19,7 +18,7 @@ const TAG_EMOJI: Record<string, string> = {
 const MEDAL = ["🥇", "🥈", "🥉"];
 
 export default function TopCitiesSection() {
-  const top3 = CITIES.slice(0, 3);
+  const top3 = [...CITIES].sort((a, b) => b.likes - a.likes).slice(0, 3);
   const [first, second, third] = top3;
   const now = new Date();
   const monthLabel = `${now.getFullYear()}년 ${now.getMonth() + 1}월`;
@@ -40,20 +39,10 @@ export default function TopCitiesSection() {
               <p className="text-sm text-gray-500">{monthLabel} 기준</p>
             </div>
           </div>
-          <Link
-            href="/ranking"
-            className="flex items-center gap-1 text-sm font-medium text-emerald-600 hover:text-emerald-700"
-          >
-            전체 랭킹 보기
-            <ArrowRight className="h-4 w-4" />
-          </Link>
         </div>
 
         {/* 1위 — 와이드 카드 */}
-        <Link
-          href={`/cities/${first.id}`}
-          className="group mb-4 flex overflow-hidden rounded-2xl border border-amber-100 bg-white shadow-sm transition-all hover:shadow-md"
-        >
+        <div className="group mb-4 flex overflow-hidden rounded-2xl border border-amber-100 bg-white shadow-sm transition-all hover:shadow-md">
           {/* 이미지 영역 */}
           <div className="relative hidden w-72 shrink-0 bg-gradient-to-br from-emerald-100 to-teal-200 sm:block">
             <div className="flex h-full items-center justify-center text-8xl opacity-25">
@@ -80,26 +69,14 @@ export default function TopCitiesSection() {
                     {first.nameEn} · {first.region}
                   </p>
                 </div>
-                <div className="flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1">
-                  <span className="text-amber-400">{"★".repeat(Math.floor(first.score))}</span>
-                  <span className="font-bold text-gray-800">{first.score}</span>
-                  <span className="text-xs text-gray-500">({first.reviewCount}명)</span>
+                <div className="flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1">
+                  <span className="text-emerald-500">👍</span>
+                  <span className="font-bold text-gray-800">{first.likes}</span>
                 </div>
               </div>
 
-              {/* 핵심 지표 3개 */}
+              {/* 활성 노마드 */}
               <div className="mt-4 flex flex-wrap gap-4">
-                <div className="flex items-center gap-1.5 text-sm text-gray-600">
-                  💰 <span>{first.monthlyCostMin}~{first.monthlyCostMax}만원/월</span>
-                </div>
-                <div className="flex items-center gap-1.5 text-sm text-gray-600">
-                  <Wifi className="h-4 w-4 text-gray-400" />
-                  <span>{first.internetSpeed} Mbps</span>
-                </div>
-                <div className="flex items-center gap-1.5 text-sm text-gray-600">
-                  <Coffee className="h-4 w-4 text-gray-400" />
-                  <span>{first.cafeCount}곳</span>
-                </div>
                 <div className="flex items-center gap-1.5 text-sm text-emerald-600">
                   <Users className="h-4 w-4" />
                   <span>지금 {first.activeNomads}명 있어요</span>
@@ -138,14 +115,13 @@ export default function TopCitiesSection() {
               </div>
             )}
           </div>
-        </Link>
+        </div>
 
         {/* 2·3위 — 절반씩 */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {[second, third].map((city, idx) => (
-            <Link
+            <div
               key={city.id}
-              href={`/cities/${city.id}`}
               className="group flex overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
             >
               {/* 이미지 */}
@@ -171,13 +147,9 @@ export default function TopCitiesSection() {
                     </h3>
                     <p className="text-xs text-gray-400">{city.region}</p>
                   </div>
-                  <span className="text-sm font-semibold text-amber-400">
-                    ★ {city.score}
+                  <span className="flex items-center gap-1 text-sm font-semibold text-emerald-600">
+                    👍 {city.likes}
                   </span>
-                </div>
-                <div className="flex flex-wrap gap-2 text-xs text-gray-500">
-                  <span>💰 {city.monthlyCostMin}~{city.monthlyCostMax}만원</span>
-                  <span>📶 {city.internetSpeed}M</span>
                 </div>
                 <div className="flex flex-wrap gap-1">
                   {city.tags.map((tag) => (
@@ -190,7 +162,7 @@ export default function TopCitiesSection() {
                   ))}
                 </div>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       </div>

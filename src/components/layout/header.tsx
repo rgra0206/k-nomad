@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, Search, PenLine } from "lucide-react";
+import { MapPin, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -28,44 +28,26 @@ export default function Header() {
           />
         </div>
 
-        {/* 네비게이션 */}
-        <nav className="hidden items-center gap-1 md:flex">
-          <Link
-            href="/"
-            className="rounded-md px-3 py-2 text-sm font-medium text-gray-300 transition-colors hover:bg-white/10 hover:text-white"
-          >
-            홈
-          </Link>
-          <Link
-            href="/ranking"
-            className="rounded-md px-3 py-2 text-sm font-medium text-gray-300 transition-colors hover:bg-white/10 hover:text-white"
-          >
-            도시 랭킹
-          </Link>
-          <Link
-            href="/map"
-            className="rounded-md px-3 py-2 text-sm font-medium text-gray-400 transition-colors hover:bg-white/10 hover:text-white"
-          >
-            지도 보기
-          </Link>
-        </nav>
-
         {/* 우측 액션 */}
         <div className="flex shrink-0 items-center gap-2">
-          <Button
-            variant="ghost"
-            size="sm"
-            className="hidden text-gray-300 hover:bg-white/10 hover:text-white sm:flex"
-          >
-            로그인
-          </Button>
-          <Button
-            size="sm"
-            className="gap-1.5 bg-emerald-500 text-white hover:bg-emerald-600"
-          >
-            <PenLine className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">리뷰 쓰기</span>
-          </Button>
+          <Link href="/login">
+            <Button
+              variant="ghost"
+              size="sm"
+              className="hidden text-gray-300 hover:bg-white/10 hover:text-white sm:flex"
+            >
+              로그인
+            </Button>
+          </Link>
+          <Link href="/register">
+            <Button
+              variant="outline"
+              size="sm"
+              className="hidden border-white/20 text-gray-300 hover:bg-white/10 hover:text-white sm:flex"
+            >
+              회원가입
+            </Button>
+          </Link>
         </div>
       </div>
     </header>
